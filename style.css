@@ -1,0 +1,631 @@
+:root{
+  --bg:#0b1226;           /* fundo escuro azulado */
+  --ink:#0e1a3b;          /* azul profundo */
+  --gold:#d6b25e;         /* dourado suave */
+  --cream:#f3efe7;        /* off-white */
+  --accent:#2f62c1;       /* azul aceso */
+  --accent-2:#1d9ed8;     /* ciano */
+  --muted:#8aa2d4;        /* azul claro desaturado */
+}
+
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+html,body{
+  height:100%;
+}
+
+body{
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", "Liberation Sans", sans-serif;
+  background:var(--bg);
+  color:var(--cream);
+  line-height:1.6;
+}
+
+a{
+  color:var(--gold);
+  text-decoration:none;
+}
+
+a:hover{
+  text-decoration:underline;
+}
+
+/* ===== Header ===== */
+
+.hero-shell {
+  position: relative;
+  padding: 100px 0;
+  border-radius: 12px;
+  overflow: hidden;
+  text-align: center;
+}
+
+.mosaic {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  grid-auto-rows: 150px;
+  gap: 5px;
+}
+
+.mosaic img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 6px;
+  transition: transform .3s ease;
+}
+
+.mosaic img:hover {
+  transform: scale(1.05) rotate(-1deg);
+}
+
+.hero-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 10;
+  color: var(--cream);
+}
+
+/* Botão hambúrguer e nav mobile já estão no seu CSS atual */
+
+nav ul{
+  list-style:none;
+  display:flex;
+  gap:18px;
+  padding:0;
+  margin:0;
+}
+
+nav a{
+  display:inline-block;
+  padding:8px 10px;
+  border-radius:999px;
+  font-weight:600;
+  opacity:.95;
+}
+
+nav a:hover{
+  background:rgba(255,255,255,.06);
+}
+
+/* ===== Hero ===== */
+.hero-shell{
+  position: relative;
+  background: url('noite-estrelada.jpg') center/cover no-repeat;
+  padding: 100px 0;
+  border-radius: 12px;
+  overflow: hidden;
+  text-align: center;
+}
+
+.hero-shell::after {
+  content: "";
+  position: absolute;
+
+  inset: 0;
+  background: rgba(11, 18, 38, 0.5);
+  z-index: 5;
+}
+
+.hero-shell h1,
+.hero-shell .kicker {
+  position: relative;
+  z-index: 1;
+}
+
+.kicker{
+  color:var(--muted);
+  font-weight:700;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  font-size:.8rem;
+}
+
+h1{
+  margin:.4rem 0 0;
+  font-size:clamp(2rem, 4vw + .5rem, 3.2rem);
+  line-height:1.1;
+}
+
+.subtitle{
+  max-width:780px;
+  margin:14px auto 0;
+  color:#d7def7;
+}
+
+/* Chip aviso projeto */
+.chip{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  border:1px dashed rgba(255,255,255,.2);
+  padding:8px 12px;
+  border-radius:14px;
+  margin-top:18px;
+  font-size:.9rem;
+  color:#d6b25e;
+}
+
+/* container do topo */
+.topbar {
+  display: flex;
+  justify-content: space-between; /* deixa brand à esquerda e menu à direita */
+  align-items: center;
+  padding: 1rem 2rem;
+  background: var(--bg);
+}
+
+/* bloco brand (nome e anos) */
+.brand .name {
+  font-family: "Cormorant Garamond", serif; /* fonte artística */
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: var(--dourado); /* mantém contraste */
+}
+
+.brand .sig {
+  display: block;
+  font-family: "Roboto", sans-serif; /* fonte diferente para os anos */
+  font-size: 0.9rem;
+  color: #ddd;
+  margin-top: 0.2rem;
+}
+
+/* menu à direita */
+.menu ul {
+  display: flex;
+  gap: 2rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.menu a {
+  font-family: "Roboto", sans-serif;
+  color: white;
+  text-decoration: none;
+  font-size: 1rem;
+  transition: color 0.3s;
+}
+
+.menu a:hover {
+  color: var(--dourado);
+}
+
+/* Botão hamburger */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 30px;
+  height: 21px;
+  cursor: pointer;
+  z-index: 1001; /* fica acima do menu */
+}
+
+.hamburger span {
+  display: block;
+  height: 3px;
+  width: 100%;
+  background: #333;
+  border-radius: 2px;
+  transition: all 0.3s ease;
+}
+
+/* Quando ativo (menu aberto) */
+.hamburger.active span:nth-child(1) {
+  transform: rotate(45deg) translate(5px, 5px);
+}
+
+.hamburger.active span:nth-child(2) {
+  opacity: 0; /* some o meio */
+}
+
+.hamburger.active span:nth-child(3) {
+  transform: rotate(-45deg) translate(6px, -6px);
+}
+
+/* Menu mobile */
+@media (max-width: 768px) {
+  nav ul {
+    display: none;
+    flex-direction: column;
+    position: absolute;
+    top: 70px; /* ajusta conforme teu header */
+    right: 20px;
+    background: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+  }
+
+  nav ul.active {
+    display: flex;
+  }
+
+  .hamburger {
+    display: flex;
+  }
+}
+
+
+/* Main e seções */
+main{
+  padding:48px 0;
+}
+
+section{
+  padding:28px 0;
+}
+
+.section-title{
+  font-size:1.8rem;
+  text-align:center;
+  margin-bottom:32px;
+  color:var(--gold);
+}
+
+/* ===== Timeline ===== */
+.timeline{
+  display:flex;
+  flex-direction:column;
+  gap:24px;
+  position:relative;
+  padding-left:40px;
+}
+
+.timeline::before{
+  content:"";
+  position:absolute;
+  left:20px;
+  top:0;
+  bottom:0;
+  width:4px;
+  background:var(--accent-2);
+  border-radius:2px;
+   animation: growLine 1.5s ease forwards;
+}
+
+@keyframes growLine {
+  from { height: 0; }
+  to { height: 100%; }
+}
+
+.timeline-item {
+  position: relative;
+  padding: 12px 16px;
+  background: var(--ink);
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0,0,0,.3);
+  opacity: 0;
+  transform: translateX(30px);
+  animation: slideIn 0.6s ease forwards;
+}
+
+.timeline-item:nth-child(1) { animation-delay: 0.2s; }
+.timeline-item:nth-child(2) { animation-delay: 0.4s; }
+.timeline-item:nth-child(3) { animation-delay: 0.6s; }
+.timeline-item:nth-child(4) { animation-delay: 0.8s; }
+
+.timeline-item {
+  opacity: 0;
+  transform: translateX(30px);
+  transition: all 0.6s ease;
+}
+
+.timeline-item.show {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+
+@keyframes slideIn {
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+
+.timeline-item::before{
+  content:"";
+  position:absolute;
+  left:-28px;
+  top:50%;
+  transform:translateY(-50%);
+  width:16px;
+  height:16px;
+  background:var(--gold);
+  border-radius:50%;
+  border:2px solid var(--cream);
+}
+
+.timeline-date{
+  font-weight:700;
+  color:var(--accent);
+  display:block;
+  margin-bottom:6px;
+}
+
+/* ===== Galeria ===== */
+
+/* GALERIA – centralizada e com hover que aumenta só a imagem */
+#galeria .lista {
+  display: grid;
+  grid-template-columns: repeat(4, 280px); /* sempre 4 no desktop */
+  gap: 1.2rem;
+  justify-content: center;
+}
+
+
+
+
+#galeria .item{
+  position: relative;
+  width: 280px;
+  height: 440px;
+  border-radius: 16px;
+  overflow: hidden;
+  transition: transform .35s ease;
+  will-change: transform;
+}
+
+/* Escopar a imagem da galeria (evita afetar imagens do hero/mosaic) */
+#galeria .item img{
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  border-radius: 16px;
+  transition: transform .35s ease, filter .35s ease;
+  will-change: transform, filter;
+}
+
+/* Texto com mais respiro e legibilidade */
+#galeria .item p{
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  margin: 0;
+  padding: 12px 14px;
+  color: #fff;
+  line-height: 1.35;
+  font-size: .95rem;
+
+  /* fundo em gradiente para o texto não ficar “apertado” na imagem */
+  background: linear-gradient(transparent, rgba(11,18,38,.85));
+  transform: translateY(60%);
+  opacity: 0;
+  transition: transform .35s ease, opacity .35s ease;
+}
+
+/* Efeitos no hover */
+#galeria .item:hover{
+  transform: translateY(-2px);
+}
+
+#galeria .item:hover img{
+  transform: scale(1.1);     /* aumenta a foto */
+  filter: brightness(.9);
+}
+
+#galeria .item:hover p{
+  transform: translateY(0);  /* sobe o texto */
+  opacity: 1;
+}
+
+/* Suaviza atenção nos vizinhos quando um card está em foco */
+#galeria .lista:hover .item:not(:hover){
+  filter: blur(2px);
+}
+
+
+/* ===== Curiosidades ===== */
+.curiosidades-grid{
+  display:grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap:20px;
+}
+
+.curio-card{
+  background: var(--card-color);
+  padding:20px;
+  border-radius:12px;
+  color:#fff;
+  box-shadow:0 6px 16px rgba(0,0,0,.3);
+  transition: transform .3s ease, box-shadow .3s ease;
+}
+
+.curio-card h3{
+  margin-top:0;
+  font-size:1.2rem;
+  margin-bottom:8px;
+}
+
+.curio-card p{
+  margin:0;
+  font-size:.95rem;
+  line-height:1.4;
+}
+
+.curio-card:hover{
+  transform: translateY(-6px);
+  box-shadow:0 12px 24px rgba(0,0,0,.4);
+}
+
+/* ===== Referências ===== */
+#referencias{
+  padding:40px 20px;
+  background:var(--ink);
+  color:var(--cream);
+  text-align:center;
+  border-top:1px solid rgba(255,255,255,.08);
+  border-radius:12px 12px 0 0;
+}
+
+.referencias-list{
+  list-style:none;
+  padding:0;
+  margin:16px 0 24px;
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  align-items:center;
+}
+
+.referencias-list li a{
+  color:var(--gold);
+  text-decoration:none;
+  font-weight:600;
+  transition: color .3s ease;
+}
+
+.referencias-list li a:hover{
+  color:var(--accent-2);
+  text-decoration:underline;
+}
+
+#referencias small{
+  display:block;
+  margin-top:12px;
+  color:var(--muted);
+  font-size:.85rem;
+}
+
+/* ===== Footer ===== */
+footer{
+  border-top:1px solid rgba(255,255,255,.08);
+  padding:32px 0;
+  color:#c8d3f5;
+}
+
+/* ===== Menu Hambúrguer ===== */
+.hamburger{
+  display:none;
+  flex-direction:column;
+  justify-content:space-between;
+  width:28px;
+  height:20px;
+  background:none;
+  border:none;
+  cursor:pointer;
+  padding:0;
+}
+
+.hamburger span{
+  display:block;
+  height:3px;
+  width:100%;
+  background:var(--cream);
+  border-radius:2px;
+  transition: all .3s ease;
+}
+
+/* Mobile: ocultar nav e mostrar hambúrguer */
+/* ================================
+   MOBILE - até 768px
+================================ */
+@media (max-width: 768px) {
+  /* Header */
+  header {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px;
+    position: relative;
+  }
+
+  header h1{
+    margin: 0;
+  }
+
+  nav ul {
+    display: none; /* esconde menu padrão */
+    flex-direction: column;
+    gap: 15px;
+    position: absolute;
+    top: 10px;
+    right: 0;
+    background: var(--ink);
+    padding: 20px;
+    border-top: 2px solid var(--gold);
+    width: 200px;
+    z-index: 1010;
+  }
+
+  nav ul.active {
+    display: flex; /* aparece quando o hambúrguer é clicado */
+    padding: 10px;
+  }
+
+  .hamburger {
+    display: flex; /* aparece só no mobile */
+    margin-left: auto;
+    cursor: pointer;
+  }
+
+  /* Títulos e textos */
+  h1 {
+    font-size: 1.8rem;
+  }
+
+  .subtitle {
+    font-size: 1rem;
+  }
+
+  /* Galeria */
+  #galeria ul {
+    grid-template-columns: repeat(2, 1fr); /* força 2 colunas */
+    gap: 15px;
+  }
+}
+@media (max-width: 768px) {
+  #galeria .lista {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); /* 2 colunas */
+    gap: 15px;
+  }
+
+  #galeria .item {
+    height: 300px; /* altura menor para caber melhor */
+  }
+}
+
+  /* Curiosidades */
+  .curiosities {
+    grid-template-columns: 1fr; /* cards em uma coluna */
+  }
+
+  /* Timeline */
+  .timeline::after {
+    left: 20px; /* linha mais para a esquerda */
+  }
+
+  .timeline-container {
+    width: 100%;
+    padding-left: 60px;
+    padding-right: 20px;
+  }
+
+  .timeline-container::after {
+    left: 15px;
+  }
+
+  /* Texto e imagens menores */
+  .timeline-content h3 {
+    font-size: 1rem;
+  }
+  .timeline-content p {
+    font-size: 0.9rem;
+  }
+  .timeline-content img {
+    height: 120px;
+  }
+
